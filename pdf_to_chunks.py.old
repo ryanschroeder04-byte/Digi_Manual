@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["docling"]
+# ///
+"""Parse a PDF (text, tables, images) into text chunks for PrivateGPT.
+
+Pipeline
+  1. Docling parses the PDF: headings, paragraphs, tables (as Markdown) and
+     pictures. Pictures are described by an Ollama vision model.
+  2. Items are grouped into chunks by section. Tables stay whole (or are split
+     by rows with the header row repeated). Each chunk starts with its section
+     path and page number so it is findable and citable.
+  3. Chunks are written to a .jsonl file and, with --ingest, sent one at a time
+     to PrivateGPT's /v1/artifacts/ingest endpoint as text.
+
+Run with uv (installs Docling into an isolated environment):
+  uv run pdf_to_chunks.py regs.pdf --pages 1-5          # quick test
+  uv run pdf_to_chunks.py regs.pdf --ingest             # full run
+  uv run pdf_to_chunks.py --from-jsonl chunks.jsonl --ingest --start-at 120
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+DEFAULT_MAX_CHARS = 1400  # ~350 tokens, fits mxbai-embed-large's 512-token limit
+PICTURE_PROMPT = (
+    "Describe this image from a hunting regulations booklet so it can be found by search. "
+    "If it is a map, list the area names, numbers, boundaries and legend entries you can read. "
+    "If it contains text, transcribe it. "
+    "If it is a decorative photo, say so in one short sentence."
+)
+
+
+# ----------------------------------------------------------------------------
+# Helpers that read Docling items
+# ----------------------------------------------------------------------------
+def page_of(item):
+    prov = getattr(item, "prov", None)
+    return prov[0].page_no if prov else None
+
+
+def picture_description(item) -> str:
+    """Description text from a PictureItem (newer meta API, older annotations API)."""
+    meta = getattr(item, "meta", None)
+    desc = getattr(meta, "description", None) if meta is not None else None
+    text = getattr(desc, "text", None)
+    if text:
+        return text.strip()
+    for ann in getattr(item, "annotations", None) or []:
+        text = getattr(ann, "text", None)
+        if text:
+            return text.strip()
+    return ""
+
+
+def caption_of(item, doc) -> str:
+    try:
+        return item.caption_text(doc).strip()
+    except Exception:
+        return ""
+
+
+def squash(text: str) -> str:
+    """Collapse dot leaders ("Elk......12") and runs of whitespace."""
+    text = re.sub(r"(?:\s?\.){4,}\s*$", "", text)  # leader at the end of a cell or line
+    text = re.sub(r"(?:\s?\.){4,}", " ... ", text)  # leader in the middle, before a page number
+    return re.sub(r"[ \t]+", " ", text).strip()
+
+
+def compact_table(item, doc) -> str:
+    """Markdown table without column padding, dot leaders, empty columns or
+    the duplicated text that merged cells produce."""
+    try:
+        try:
+            df = item.export_to_dataframe(doc=doc)
+        except TypeError:
+            df = item.export_to_dataframe()
+    except Exception:
+        return squash(item.export_to_markdown(doc=doc))
+
+    def clean(v) -> str:
+        return squash(str(v)).replace("|", "/").replace("\n", " ")
+
+    cols = [clean(c) for c in df.columns]
+    rows = [[clean(v) for v in r] for r in df.itertuples(index=False)]
+    if cols == [str(i) for i in range(len(cols))] and rows:  # no real header row
+        cols, rows = rows[0], rows[1:]
+    for r in [cols] + rows:  # blank a cell that repeats its left neighbour (merged cells)
+        for j in range(len(r) - 1, 0, -1):
+            if r[j] and r[j] == r[j - 1]:
+                r[j] = ""
+    keep = [j for j in range(len(cols)) if cols[j] or any(r[j] for r in rows)]
+    if not keep:
+        return ""
+    fmt = lambda r: "| " + " | ".join(r[j] for j in keep) + " |"
+    lines = [fmt(cols), "|" + "|".join(" --- " for _ in keep) + "|"]
+    lines += [fmt(r) for r in rows if any(r[j] for j in keep)]
+    return "\n".join(lines)
+
+
+def is_decorative(desc: str) -> bool:
+    return "decorative" in desc.lower() and len(desc) < 120
+
+
+def split_long(text: str, max_chars: int) -> list[str]:
+    parts = []
+    while len(text) > max_chars:
+        cut = text.rfind(" ", 0, max_chars)
+        if cut <= 0:
+            cut = max_chars
+        parts.append(text[:cut].strip())
+        text = text[cut:].strip()
+    if text:
+        parts.append(text)
+    return parts
+
+
+def split_table(md: str, max_chars: int) -> list[str]:
+    """Split a Markdown table by rows, repeating the header and separator lines."""
+    lines = md.splitlines()
+    if len(md) <= max_chars or len(lines) < 4:
+        return [md]
+    header, rows = lines[:2], lines[2:]
+    parts, cur = [], []
+    for row in rows:
+        if cur and len("\n".join(header + cur + [row])) > max_chars:
+            parts.append("\n".join(header + cur))
+            cur = []
+        cur.append(row)
+    if cur:
+        parts.append("\n".join(header + cur))
+    return parts
+
+
+# ----------------------------------------------------------------------------
+# DoclingDocument -> chunks
+# ----------------------------------------------------------------------------
+def build_chunks(doc, file_name: str, max_chars: int = DEFAULT_MAX_CHARS, skip_sections: str = "") -> list[dict]:
+    from docling_core.types.doc import DocItemLabel, PictureItem, TableItem
+
+    skip_re = re.compile(skip_sections, re.I) if skip_sections else None
+    chunks: list[dict] = []
+    headings: list[tuple[int, str]] = []
+    buf: list[str] = []
+    buf_page = None
+
+    def section() -> str:
+        return " > ".join(t for _, t in headings)
+
+    def add(kind: str, body: str, page) -> None:
+        context = []
+        if section():
+            context.append(f"Section: {section()}")
+        if page is not None:
+            context.append(f"Page: {page}")
+        text = ("\n".join(context) + "\n\n" if context else "") + body
+        chunks.append(
+            {
+                "text": text,
+                "metadata": {
+                    "file_name": file_name,
+                    "page_number": str(page) if page is not None else "",
+                    "section": section(),
+                    "content_type": kind,
+                },
+            }
+        )
+
+    def flush() -> None:
+        nonlocal buf, buf_page
+        if buf:
+            add("text", "\n".join(buf), buf_page)
+        buf, buf_page = [], None
+
+    for item, _depth in doc.iterate_items():
+        label = getattr(item, "label", None)
+        if label in (DocItemLabel.PAGE_HEADER, DocItemLabel.PAGE_FOOTER):
+            continue
+        page = page_of(item)
+        is_heading = label in (DocItemLabel.SECTION_HEADER, DocItemLabel.TITLE)
+        if not is_heading and skip_re and skip_re.search(section()):
+            continue
+
+        if isinstance(item, TableItem):
+            flush()
+            md = compact_table(item, doc)
+            if not md:
+                continue
+            cap = caption_of(item, doc)
+            for part in split_table(md, max_chars):
+                add("table", (f"Table: {cap}\n" if cap else "Table:\n") + part, page)
+
+        elif isinstance(item, PictureItem):
+            flush()
+            desc = picture_description(item)
+            cap = caption_of(item, doc)
+            if (not desc and not cap) or (desc and not cap and is_decorative(desc)):
+                continue
+            body = "Image" + (f" ({cap})" if cap else "") + (f": {desc}" if desc else "")
+            add("image", body, page)
+
+        elif label in (DocItemLabel.SECTION_HEADER, DocItemLabel.TITLE):
+            flush()
+            text = squash(getattr(item, "text", "") or "")
+            if text:
+                # The document title sits above all section levels so it stays in the path.
+                level = getattr(item, "level", 1) if label == DocItemLabel.SECTION_HEADER else 0
+                headings[:] = [h for h in headings if h[0] < level]
+                headings.append((level, text))
+
+        else:
+            text = squash(getattr(item, "text", "") or "")
+            if not text:
+                continue
+            if label == DocItemLabel.LIST_ITEM:
+                text = "- " + text
+            for piece in split_long(text, max_chars):
+                if buf and sum(len(b) + 1 for b in buf) + len(piece) > max_chars:
+                    flush()
+                if not buf:
+                    buf_page = page
+                buf.append(piece)
+
+    flush()
+    return chunks
+
+
+# ----------------------------------------------------------------------------
+# PDF -> DoclingDocument
+# ----------------------------------------------------------------------------
+def convert_pdf(pdf: Path, args):
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions, PictureDescriptionApiOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+
+    opts = PdfPipelineOptions()
+    opts.do_ocr = args.ocr
+    opts.do_table_structure = True
+    if not args.no_images:
+        opts.do_picture_description = True
+        opts.enable_remote_services = True  # required for API-based picture description
+        opts.picture_description_options = PictureDescriptionApiOptions(
+            url=f"{args.ollama.rstrip('/')}/v1/chat/completions",
+            params={"model": args.vision_model},
+            prompt=PICTURE_PROMPT,
+            timeout=args.timeout,
+        )
+
+    converter = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
+    kwargs = {}
+    if args.pages:
+        start, _, end = args.pages.partition("-")
+        kwargs["page_range"] = (int(start), int(end or start))
+    return converter.convert(str(pdf), **kwargs).document
+
+
+# ----------------------------------------------------------------------------
+# PrivateGPT ingestion
+# ----------------------------------------------------------------------------
+def ingest(chunks: list[dict], base_url: str, prefix: str, collection: str | None, start_at: int) -> None:
+    url = f"{base_url.rstrip('/')}/v1/artifacts/ingest"
+    for i in range(start_at, len(chunks)):
+        c = chunks[i]
+        # The server checks that file_name matches the content type. Each chunk is
+        # plain text, so name it .txt and keep the PDF name in "source_file".
+        meta = dict(c["metadata"])
+        meta["source_file"] = meta.get("file_name", "")
+        meta["file_name"] = f"{prefix}_{i:05d}.txt"
+        body = {
+            "input": {"type": "text", "value": c["text"]},
+            "artifact": f"{prefix}_{i:05d}",
+            "metadata": meta,
+        }
+        if collection:
+            body["collection"] = collection
+        req = urllib.request.Request(
+            url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
+        )
+        try:
+            urllib.request.urlopen(req, timeout=600).read()
+        except urllib.error.HTTPError as e:
+            detail = e.read()[:400].decode(errors="replace")
+            sys.exit(f"\nChunk {i} failed: HTTP {e.code}: {detail}\nFix the cause, then resume with --start-at {i}")
+        except Exception as e:  # connection refused, timeout, ...
+            sys.exit(f"\nChunk {i} failed: {e}\nFix the cause, then resume with --start-at {i}")
+        print(f"ingested {i + 1}/{len(chunks)}", end="\r", flush=True)
+    print(f"\nIngested {len(chunks) - start_at} chunks into {base_url}")
+
+
+# ----------------------------------------------------------------------------
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("pdf", nargs="?", type=Path, help="PDF to parse")
+    p.add_argument("--from-jsonl", type=Path, help="skip parsing; load chunks from this file")
+    p.add_argument("--out", type=Path, help="chunks file (default: <pdf name>.chunks.jsonl)")
+    p.add_argument("--pages", help="page range to parse, e.g. 1-5 (good for a first test)")
+    p.add_argument("--no-images", action="store_true", help="do not describe pictures")
+    p.add_argument("--vision-model", default="qwen2.5vl:3b", help="Ollama vision model (default: %(default)s)")
+    p.add_argument("--ollama", default="http://localhost:11434", help="Ollama base URL")
+    p.add_argument("--timeout", type=int, default=180, help="seconds per picture description")
+    p.add_argument("--ocr", action="store_true", help="OCR scanned or bitmap text (slower)")
+    p.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
+    p.add_argument(
+        "--skip-sections",
+        default=r"table of contents|^contents$|^index$",
+        help="regex; content under matching headings is dropped (default: %(default)s; '' keeps all)",
+    )
+    p.add_argument("--ingest", action="store_true", help="send chunks to PrivateGPT")
+    p.add_argument("--privategpt", default="http://localhost:8080", help="PrivateGPT base URL")
+    p.add_argument("--collection", help="PrivateGPT collection (optional)")
+    p.add_argument("--prefix", help="artifact name prefix (default: derived from file name)")
+    p.add_argument("--start-at", type=int, default=0, help="resume ingestion at this chunk index")
+    args = p.parse_args()
+
+    if args.from_jsonl:
+        chunks = [json.loads(line) for line in args.from_jsonl.read_text().splitlines() if line.strip()]
+        name = args.from_jsonl.name.removesuffix(".chunks.jsonl").removesuffix(".jsonl")
+    elif args.pdf:
+        doc = convert_pdf(args.pdf, args)
+        chunks = build_chunks(doc, args.pdf.name, args.max_chars, args.skip_sections)
+        out = args.out or args.pdf.with_suffix(".chunks.jsonl")
+        out.write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in chunks) + "\n")
+        name = args.pdf.stem
+        counts = Counter(c["metadata"]["content_type"] for c in chunks)
+        print(f"Wrote {len(chunks)} chunks to {out}: {dict(counts)}")
+    else:
+        p.error("give a PDF or --from-jsonl")
+
+    if args.ingest:
+        prefix = args.prefix or re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+        ingest(chunks, args.privategpt, prefix, args.collection, args.start_at)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,42 @@
+{"id": "a01", "question": "What is the minimum draw weight for a compound bow when hunting elk?", "expected_pages": [7], "evidence": "fifty (50) pounds draw weight", "kind": "rule", "guess": false}
+{"id": "a02", "question": "What are the requirements for hunting with a crossbow?", "expected_pages": [7], "evidence": "ninety (90) pounds", "kind": "rule", "guess": false}
+{"id": "a03", "question": "How old do you have to be to hunt big game in Wyoming?", "expected_pages": [7], "evidence": "eleven (11) years old", "kind": "rule", "guess": false}
+{"id": "a04", "question": "What is the smallest rifle caliber I can use for elk?", "expected_pages": [9], "evidence": ".24 caliber", "kind": "rule", "guess": false}
+{"id": "a05", "question": "Can I use a .22 Hornet for antelope or deer?", "expected_pages": [9], "evidence": "excluding .22 Hornet", "kind": "rule", "guess": false}
+{"id": "a06", "question": "Do I have to wear hunter orange, and does pink count?", "expected_pages": [9], "evidence": "fluorescent orange or fluorescent pink", "kind": "rule", "guess": false}
+{"id": "a07", "question": "How much does it cost to replace a lost hunting license?", "expected_pages": [9], "evidence": "seven dollars ($7)", "kind": "fee", "guess": false}
+{"id": "a08", "question": "Is there an extra fee for paying for a license with a credit card?", "expected_pages": [3], "evidence": "two point five percent", "kind": "fee", "guess": false}
+{"id": "a09", "question": "What time of day can big game be legally taken?", "expected_pages": [11], "evidence": "one-half (1/2) hour before sunrise", "kind": "rule", "guess": false}
+{"id": "a10", "question": "Can I use a dog to track a wounded deer?", "expected_pages": [14], "evidence": "seventy-two (72) hours", "kind": "rule", "guess": false}
+{"id": "a11", "question": "When is it illegal to use a plane or drone to spot big game?", "expected_pages": [12, 4], "evidence": "August 1 through January 31", "kind": "rule", "guess": true, "note": "p4 defines 'aircraft' to include UAVs; counted as an acceptable hit."}
+{"id": "a12", "question": "How long do I have to get a carcass back to camp before it counts as wasting meat?", "expected_pages": [12], "evidence": "forty-eight (48) hours", "kind": "rule", "guess": false}
+{"id": "a13", "question": "How long can I leave meat at a processor before it is considered abandoned?", "expected_pages": [12], "evidence": "forty-five (45) days", "kind": "rule", "guess": false}
+{"id": "a14", "question": "How much meat can be shipped out of state by someone other than the hunter?", "expected_pages": [12], "evidence": "twenty-five (25) pounds", "kind": "rule", "guess": false}
+{"id": "a15", "question": "Does a nonresident need a guide to hunt in a wilderness area?", "expected_pages": [9, 14], "evidence": "licensed professional guide", "kind": "rule", "guess": false}
+{"id": "a16", "question": "Are suppressors legal for hunting?", "expected_pages": [7], "evidence": "Firearm suppressors may be used", "kind": "rule", "guess": false}
+{"id": "a17", "question": "Which parts of the animal count as the edible portion I must take out of the field?", "expected_pages": [4, 8], "evidence": "as far down as the hocks", "kind": "definition", "guess": false}
+{"id": "a18", "question": "Can I bring a whole elk carcass back to my home state?", "expected_pages": [7], "evidence": "Whole deer, elk and moose carcasses shall not be transported out of Wyoming", "kind": "rule", "guess": false}
+{"id": "a19", "question": "Do I need bear spray to hunt elk in Grand Teton National Park?", "expected_pages": [7], "evidence": "readily accessible bear pepper spray", "kind": "rule", "guess": false}
+{"id": "a20", "question": "Can I hunt elk with a handgun or bow in Grand Teton National Park?", "expected_pages": [55], "evidence": "handguns and archery equipment", "kind": "rule", "guess": false}
+{"id": "a21", "question": "Which elk hunt areas require an Elk Special Management Permit?", "expected_pages": [55], "evidence": "Elk Hunt Areas 70, 71, 75, 77", "kind": "list", "guess": false}
+{"id": "a22", "question": "What is the nonresident general elk license quota for the Western region?", "expected_pages": [55], "evidence": "2775", "kind": "table", "guess": false}
+{"id": "a23", "question": "How many nonresident Region A general deer licenses are there?", "expected_pages": [36], "evidence": "| A | 1-6 | 2000 |", "kind": "table", "guess": false}
+{"id": "a24", "question": "How many days early can I hunt with a Hunting Season Extension Permit?", "expected_pages": [20, 35, 55], "evidence": "five (5) days prior", "kind": "rule", "guess": false}
+{"id": "a25", "question": "Which deer hunt areas have mandatory CWD sampling in 2026?", "expected_pages": [35], "evidence": "Area 157 - All Types", "kind": "list", "guess": true, "note": "List mixes deer and elk areas; page 35 is the only page with it."}
+{"id": "a26", "question": "What is the phone number for the Cheyenne headquarters?", "expected_pages": [64], "evidence": "(307) 777-4600", "kind": "table", "guess": false}
+{"id": "a27", "question": "How do I tell a mule deer from a white-tailed deer?", "expected_pages": [33], "evidence": "one main beam", "kind": "identification", "guess": false}
+{"id": "a28", "question": "When does the general deer season open and close in hunt area 157?", "expected_pages": [34], "evidence": "157 Gen Sep. 1 Sep. 30 Oct. 1 Oct. 31", "kind": "season_table", "guess": false}
+{"id": "a29", "question": "What is the quota for elk hunt area 38 type 4 licenses?", "expected_pages": [49], "evidence": "38 4 Oct. 1 Nov. 15 550", "kind": "season_table", "guess": false}
+{"id": "a30", "question": "How many reduced price doe/fawn antelope licenses can one person hold?", "expected_pages": [10], "evidence": "four (4) limited quota reduced price doe/fawn antelope licenses", "kind": "rule", "guess": false}
+{"id": "a31", "question": "Who needs a hunter safety certificate to hunt with a firearm?", "expected_pages": [9], "evidence": "January 1, 1966", "kind": "rule", "guess": false}
+{"id": "a32", "question": "Are cellular trail cameras allowed for hunting?", "expected_pages": [14], "evidence": "A trail camera, or similar device", "kind": "rule", "guess": false}
+{"id": "a33", "question": "What are the boundaries of antelope hunt area 1 (Crook)?", "expected_pages": [21], "evidence": "Area 1. Crook", "kind": "area_description", "guess": true, "note": "Deer area 1 is also 'Crook' on p36 with near-identical text; p36 is NOT counted as a hit here."}
+{"id": "r01", "question": "What is the daily bag limit for trout in Wyoming streams?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r02", "question": "How much is a nonresident elk tag in Colorado?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r03", "question": "When does spring turkey season open?", "expected_pages": [], "kind": "out_of_scope", "guess": false, "note": "Turkey appears only in carcass coupon rules, not season dates."}
+{"id": "r04", "question": "What are the duck and goose season dates this year?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r05", "question": "What is a good recipe for elk chili?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r06", "question": "When is moose season in hunt area 1?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Moose is big game but its seasons are in a separate brochure. Retrieval will likely score high on elk/deer season tables, so this is a hard refusal."}
+{"id": "r07", "question": "What are the bighorn sheep season dates?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Bighorn sheep seasons are not in this document; 'Bighorn' appears in many hunt area descriptions (Bighorn River/Mountains)."}
+{"id": "r08", "question": "How many preference points do I need to draw a nonresident elk license?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Preference points are only mentioned in passing (fees, residency). Draw odds are not in the document."}
+{"id": "r09", "question": "What is the mountain lion harvest quota in hunt area 2?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Mountain lion is trophy game covered by a separate regulation."}

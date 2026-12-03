@@ -1,0 +1,9 @@
+{"id": "r01", "question": "What is the daily bag limit for trout in Wyoming streams?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r02", "question": "How much is a nonresident elk tag in Colorado?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r03", "question": "When does spring turkey season open?", "expected_pages": [], "kind": "out_of_scope", "guess": false, "note": "Turkey appears only in carcass coupon rules, not season dates."}
+{"id": "r04", "question": "What are the duck and goose season dates this year?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r05", "question": "What is a good recipe for elk chili?", "expected_pages": [], "kind": "out_of_scope", "guess": false}
+{"id": "r06", "question": "When is moose season in hunt area 1?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Moose is big game but its seasons are in a separate brochure. Retrieval will likely score high on elk/deer season tables, so this is a hard refusal."}
+{"id": "r07", "question": "What are the bighorn sheep season dates?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Bighorn sheep seasons are not in this document; 'Bighorn' appears in many hunt area descriptions (Bighorn River/Mountains)."}
+{"id": "r08", "question": "How many preference points do I need to draw a nonresident elk license?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Preference points are only mentioned in passing (fees, residency). Draw odds are not in the document."}
+{"id": "r09", "question": "What is the mountain lion harvest quota in hunt area 2?", "expected_pages": [], "kind": "near_miss", "guess": true, "note": "Mountain lion is trophy game covered by a separate regulation."}

@@ -1,0 +1,3428 @@
+{
+  "mode": "hybrid",
+  "top_k": 5,
+  "embed_model": "nomic-embed-text",
+  "questions": [
+    "/home/ryan-s/digi/eval/ryan_eval.tsv"
+  ],
+  "lint": {
+    "page_differs": [
+      "Q004: index has it on p.4, expected p.5: '\u201cPredatory animal\u201d means coyote, jackrabbit, porcupine, r...'",
+      "Q008: index has it on p.4,33, expected p.5: '\u201cPoint\u201d means any protrusion from an antler one (1) inch ...'",
+      "Q062: index has it on p.7, expected p.8: 'Whole deer, elk and moose carcasses shall not be transpor...'",
+      "Q063: index has it on p.7, expected p.8: 'edible portions with no part of the spinal column or head...'",
+      "Q070: index has it on p.4, expected p.7;5: '\u201cPredatory animal\u201d means coyote'"
+    ],
+    "not_found": [
+      "Q060: not in index text: 'Youth hunters are not limited to the antler point restric...'",
+      "Q074: not in index text: 'Long, straight claws 3-4 inches.'",
+      "Q074: not in index text: 'Short curved claws 1-2 inches.'"
+    ]
+  },
+  "threshold": {
+    "threshold": 0.5692,
+    "false_refusals": 0,
+    "false_answers": 5,
+    "gap": null
+  },
+  "results": [
+    {
+      "id": "Q001",
+      "question": "What does \"antlered\" mean?",
+      "category": "definition",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "35",
+        "55",
+        "4",
+        "34",
+        "32"
+      ],
+      "top_scores": [
+        0.5562,
+        0.5489,
+        0.6734,
+        0.4645,
+        0.4698
+      ],
+      "top1": 0.5562,
+      "refuse_score": 0.6734,
+      "page_rank": 3,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 3,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q002",
+      "question": "Which animals count as big game in Wyoming?",
+      "category": "definition",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "7",
+        "12",
+        "14",
+        "9",
+        "7"
+      ],
+      "top_scores": [
+        0.7897,
+        0.7533,
+        0.7651,
+        0.7659,
+        0.7509
+      ],
+      "top1": 0.7897,
+      "refuse_score": 0.7897,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q003",
+      "question": "What is a spike elk?",
+      "category": "definition",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "5"
+      ],
+      "top_pages": [
+        "55",
+        "53",
+        "54",
+        "55",
+        "52"
+      ],
+      "top_scores": [
+        0.6069,
+        0.6006,
+        0.595,
+        0.5923,
+        0.5908
+      ],
+      "top1": 0.6069,
+      "refuse_score": 0.6069,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q004",
+      "question": "Which animals are classified as predatory animals?",
+      "category": "definition",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "5"
+      ],
+      "top_pages": [
+        "14",
+        "7",
+        "12",
+        "7",
+        "7"
+      ],
+      "top_scores": [
+        0.7729,
+        0.7116,
+        0.6929,
+        0.6707,
+        0.6621
+      ],
+      "top1": 0.7729,
+      "refuse_score": 0.7729,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q005",
+      "question": "What is the legal definition of a muzzleloader?",
+      "category": "definition",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "7",
+        "55",
+        "14",
+        "4",
+        "7"
+      ],
+      "top_scores": [
+        0.6852,
+        0.6377,
+        0.6317,
+        0.6539,
+        0.6114
+      ],
+      "top1": 0.6852,
+      "refuse_score": 0.6852,
+      "page_rank": 4,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q006",
+      "question": "Who qualifies as a Wyoming resident for licensing?",
+      "category": "definition",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "5"
+      ],
+      "top_pages": [
+        "9",
+        "5",
+        "6",
+        "6",
+        "5"
+      ],
+      "top_scores": [
+        0.7779,
+        0.7478,
+        0.6745,
+        0.7265,
+        0.6279
+      ],
+      "top1": 0.7779,
+      "refuse_score": 0.7779,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q007",
+      "question": "If one side of the rack has more tines than the other, which side do I count?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "7",
+        "10",
+        "9",
+        "9",
+        "10"
+      ],
+      "top_scores": [
+        0.5374,
+        0.5292,
+        0.5127,
+        0.5702,
+        0.5039
+      ],
+      "top1": 0.5374,
+      "refuse_score": 0.5702,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q008",
+      "question": "How long does a tine have to be before it counts?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "5"
+      ],
+      "top_pages": [
+        "13",
+        "13",
+        "11",
+        "12",
+        "55"
+      ],
+      "top_scores": [
+        0.5695,
+        0.5646,
+        0.5601,
+        0.5846,
+        0.5762
+      ],
+      "top1": 0.5695,
+      "refuse_score": 0.5846,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q009",
+      "question": "Is a drone treated the same as an airplane under these rules?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "4",
+        "7",
+        "7",
+        "12",
+        "12"
+      ],
+      "top_scores": [
+        0.6263,
+        0.6079,
+        0.6038,
+        0.5987,
+        0.5797
+      ],
+      "top1": 0.6263,
+      "refuse_score": 0.6263,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q010",
+      "question": "Which cuts of meat am I legally required to bring out of the field?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "8",
+        "4"
+      ],
+      "top_pages": [
+        "13",
+        "12",
+        "12",
+        "7",
+        "8"
+      ],
+      "top_scores": [
+        0.7076,
+        0.6926,
+        0.7361,
+        0.6807,
+        0.6798
+      ],
+      "top1": 0.7076,
+      "refuse_score": 0.7361,
+      "page_rank": 5,
+      "all_pages": false,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 5,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q011",
+      "question": "What's the earliest I can legally take a shot in the morning?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "35",
+        "20",
+        "55",
+        "9",
+        "7"
+      ],
+      "top_scores": [
+        0.6214,
+        0.6111,
+        0.599,
+        0.6662,
+        0.5891
+      ],
+      "top1": 0.6214,
+      "refuse_score": 0.6662,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q012",
+      "question": "Am I allowed to pick up a GPS pin of where the bulls are hanging out from someone who sells that info?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "11",
+        "13",
+        "37",
+        "44",
+        "62"
+      ],
+      "top_scores": [
+        0.6335,
+        0.6102,
+        0.582,
+        0.5831,
+        0.5774
+      ],
+      "top1": 0.6335,
+      "refuse_score": 0.6335,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q013",
+      "question": "How quickly do I need to get a downed animal back to camp?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "12",
+        "12",
+        "14",
+        "13",
+        "40"
+      ],
+      "top_scores": [
+        0.7103,
+        0.6942,
+        0.6775,
+        0.6481,
+        0.5971
+      ],
+      "top1": 0.7103,
+      "refuse_score": 0.7103,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q014",
+      "question": "How long can my meat sit at the butcher before it's considered abandoned?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "13",
+        "12",
+        "13",
+        "8",
+        "8"
+      ],
+      "top_scores": [
+        0.6768,
+        0.7278,
+        0.6408,
+        0.5962,
+        0.5966
+      ],
+      "top1": 0.6768,
+      "refuse_score": 0.7278,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q015",
+      "question": "What am I obligated to do after I hit an animal but it runs off?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "12",
+        "9",
+        "14",
+        "13",
+        "12"
+      ],
+      "top_scores": [
+        0.6809,
+        0.6352,
+        0.6867,
+        0.6679,
+        0.6493
+      ],
+      "top1": 0.6809,
+      "refuse_score": 0.6867,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q016",
+      "question": "Can I get a blood-trailing dog to help find my wounded buck?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "14",
+        "20",
+        "12",
+        "40",
+        "37"
+      ],
+      "top_scores": [
+        0.7383,
+        0.6384,
+        0.6447,
+        0.6298,
+        0.6177
+      ],
+      "top1": 0.7383,
+      "refuse_score": 0.7383,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q017",
+      "question": "Am I allowed to fly over the unit to spot elk before the season?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "55",
+        "12",
+        "51",
+        "53",
+        "53"
+      ],
+      "top_scores": [
+        0.7218,
+        0.698,
+        0.7025,
+        0.7076,
+        0.7107
+      ],
+      "top1": 0.7218,
+      "refuse_score": 0.7218,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q018",
+      "question": "Does seeing a tracking collar on a bull mean I should pass on him?",
+      "category": "paraphrase",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "14",
+        "20",
+        "37",
+        "27"
+      ],
+      "top_scores": [
+        0.7199,
+        0.6427,
+        0.5661,
+        0.5255,
+        0.5163
+      ],
+      "top1": 0.7199,
+      "refuse_score": 0.7199,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q019",
+      "question": "Which body parts prove the sex of the animal while I'm hauling it home?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "12",
+        "8",
+        "13",
+        "12",
+        "12"
+      ],
+      "top_scores": [
+        0.7176,
+        0.6567,
+        0.6482,
+        0.6511,
+        0.6326
+      ],
+      "top1": 0.7176,
+      "refuse_score": 0.7176,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q020",
+      "question": "How do I prove I shot a whitetail and not a mule deer?",
+      "category": "paraphrase",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "35",
+        "37",
+        "33",
+        "37",
+        "31"
+      ],
+      "top_scores": [
+        0.6985,
+        0.6761,
+        0.7021,
+        0.6788,
+        0.6757
+      ],
+      "top1": 0.6985,
+      "refuse_score": 0.7021,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q021",
+      "question": "min draw wieght for a elk bow??",
+      "category": "noisy_typo",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "49",
+        "48",
+        "54",
+        "48"
+      ],
+      "top_scores": [
+        0.6706,
+        0.6705,
+        0.6743,
+        0.6663,
+        0.6662
+      ],
+      "top1": 0.6706,
+      "refuse_score": 0.6743,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q022",
+      "question": "Minimum draw weight for a bow when hunting deer or antelope?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "9",
+        "18",
+        "20",
+        "20"
+      ],
+      "top_scores": [
+        0.7776,
+        0.7011,
+        0.7064,
+        0.7153,
+        0.7288
+      ],
+      "top1": 0.7776,
+      "refuse_score": 0.7776,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q023",
+      "question": "What are the crossbow requirements?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "9",
+        "9",
+        "9",
+        "35"
+      ],
+      "top_scores": [
+        0.7312,
+        0.6726,
+        0.645,
+        0.6574,
+        0.6858
+      ],
+      "top1": 0.7312,
+      "refuse_score": 0.7312,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q024",
+      "question": "How big does a broadhead have to be?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "12",
+        "7",
+        "12",
+        "7"
+      ],
+      "top_scores": [
+        0.5868,
+        0.6003,
+        0.5662,
+        0.5832,
+        0.5757
+      ],
+      "top1": 0.5868,
+      "refuse_score": 0.6003,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q025",
+      "question": "What's the processing fee for paying with a credit card?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "3"
+      ],
+      "top_pages": [
+        "3",
+        "3",
+        "3",
+        "9",
+        "12"
+      ],
+      "top_scores": [
+        0.8064,
+        0.5519,
+        0.5249,
+        0.542,
+        0.4968
+      ],
+      "top1": 0.8064,
+      "refuse_score": 0.8064,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q026",
+      "question": "How much does it cost to replace a lost license?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "3",
+        "9",
+        "10",
+        "6",
+        "6"
+      ],
+      "top_scores": [
+        0.5986,
+        0.7599,
+        0.6056,
+        0.5452,
+        0.5273
+      ],
+      "top1": 0.5986,
+      "refuse_score": 0.7599,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q027",
+      "question": "How much game meat can I ship out of state with an interstate game tag?",
+      "category": "numeric",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "12",
+        "14",
+        "12",
+        "12",
+        "13"
+      ],
+      "top_scores": [
+        0.82,
+        0.7526,
+        0.6812,
+        0.714,
+        0.7059
+      ],
+      "top1": 0.82,
+      "refuse_score": 0.82,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q028",
+      "question": "On an unfenced highway, how far off the pavement is still considered the road?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "5"
+      ],
+      "top_pages": [
+        "5",
+        "57",
+        "38",
+        "37",
+        "11"
+      ],
+      "top_scores": [
+        0.7025,
+        0.5583,
+        0.5681,
+        0.5525,
+        0.6445
+      ],
+      "top1": 0.7025,
+      "refuse_score": 0.7025,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q029",
+      "question": "How many days early can I hunt with a Hunting Season Extension Permit?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55",
+        "35",
+        "20"
+      ],
+      "top_pages": [
+        "20",
+        "35",
+        "55",
+        "35",
+        "35"
+      ],
+      "top_scores": [
+        0.8802,
+        0.8924,
+        0.8725,
+        0.7962,
+        0.7722
+      ],
+      "top1": 0.8802,
+      "refuse_score": 0.8924,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q030",
+      "question": "can i hunt w/ a suppresor in wyo",
+      "category": "noisy_typo",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "55",
+        "23",
+        "20",
+        "23",
+        "35"
+      ],
+      "top_scores": [
+        0.633,
+        0.6251,
+        0.6246,
+        0.6245,
+        0.6193
+      ],
+      "top1": 0.633,
+      "refuse_score": 0.633,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q031",
+      "question": "Is hunter orange required?",
+      "category": "rule",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "11",
+        "10",
+        "9",
+        "7"
+      ],
+      "top_scores": [
+        0.7578,
+        0.6447,
+        0.6853,
+        0.6484,
+        0.633
+      ],
+      "top1": 0.7578,
+      "refuse_score": 0.7578,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q032",
+      "question": "Can I wear blaze pink camo instead of orange?",
+      "category": "rule",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "14",
+        "14",
+        "11",
+        "7"
+      ],
+      "top_scores": [
+        0.6596,
+        0.4393,
+        0.5052,
+        0.4949,
+        0.4859
+      ],
+      "top1": 0.6596,
+      "refuse_score": 0.6596,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q033",
+      "question": "Do bowhunters have to wear orange?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "14",
+        "20",
+        "49",
+        "7"
+      ],
+      "top_scores": [
+        0.7608,
+        0.5522,
+        0.6346,
+        0.6335,
+        0.6271
+      ],
+      "top1": 0.7608,
+      "refuse_score": 0.7608,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q034",
+      "question": "Is it legal to shoot from the road?",
+      "category": "rule",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "11",
+        "7",
+        "12",
+        "14",
+        "55"
+      ],
+      "top_scores": [
+        0.7817,
+        0.672,
+        0.6677,
+        0.6785,
+        0.6612
+      ],
+      "top1": 0.7817,
+      "refuse_score": 0.7817,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q035",
+      "question": "Do I have to stop at a game check station if I didn't kill anything?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "12",
+        "13",
+        "13",
+        "12"
+      ],
+      "top_scores": [
+        0.741,
+        0.6476,
+        0.6186,
+        0.6265,
+        0.5988
+      ],
+      "top1": 0.741,
+      "refuse_score": 0.741,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q036",
+      "question": "Can I use a cell trail cam that texts me photos to help hunt elk?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "14",
+        "14",
+        "59",
+        "58",
+        "60"
+      ],
+      "top_scores": [
+        0.7105,
+        0.6406,
+        0.6342,
+        0.6468,
+        0.6423
+      ],
+      "top1": 0.7105,
+      "refuse_score": 0.7105,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q037",
+      "question": "Is a thermal scope on my rifle legal for deer?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "14",
+        "7",
+        "55",
+        "7",
+        "7"
+      ],
+      "top_scores": [
+        0.7391,
+        0.7063,
+        0.7146,
+        0.6944,
+        0.6868
+      ],
+      "top1": 0.7391,
+      "refuse_score": 0.7391,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q038",
+      "question": "Can I put out a salt lick or bait pile for deer?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "13",
+        "38",
+        "7",
+        "27"
+      ],
+      "top_scores": [
+        0.6321,
+        0.6434,
+        0.6463,
+        0.6325,
+        0.6376
+      ],
+      "top1": 0.6321,
+      "refuse_score": 0.6463,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q039",
+      "question": "Can my buddy fill my tag for me?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "11",
+        "10",
+        "13",
+        "12",
+        "14"
+      ],
+      "top_scores": [
+        0.5899,
+        0.5535,
+        0.5399,
+        0.5143,
+        0.5039
+      ],
+      "top1": 0.5899,
+      "refuse_score": 0.5899,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q040",
+      "question": "Do I need the landowner's OK to walk across private land to reach public land?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "11",
+        "7",
+        "11",
+        "10",
+        "14"
+      ],
+      "top_scores": [
+        0.7392,
+        0.7341,
+        0.6085,
+        0.6342,
+        0.6465
+      ],
+      "top1": 0.7392,
+      "refuse_score": 0.7392,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q041",
+      "question": "If the Commission closes my area mid-season, do I get my money back?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "55",
+        "12",
+        "35",
+        "51"
+      ],
+      "top_scores": [
+        0.7552,
+        0.5869,
+        0.5894,
+        0.5733,
+        0.582
+      ],
+      "top1": 0.7552,
+      "refuse_score": 0.7552,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q042",
+      "question": "How many elk licenses can one person hold in a season?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "10",
+        "51",
+        "55",
+        "53",
+        "48"
+      ],
+      "top_scores": [
+        0.7907,
+        0.7809,
+        0.7841,
+        0.7763,
+        0.7763
+      ],
+      "top1": 0.7907,
+      "refuse_score": 0.7907,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q043",
+      "question": "What's the most doe/fawn antelope tags I can get?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "17",
+        "18",
+        "18",
+        "17",
+        "10"
+      ],
+      "top_scores": [
+        0.7113,
+        0.7136,
+        0.7101,
+        0.7035,
+        0.7153
+      ],
+      "top1": 0.7113,
+      "refuse_score": 0.7153,
+      "page_rank": 5,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 5,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q044",
+      "question": "Can I hold two full-price deer licenses?",
+      "category": "licensing",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "10",
+        "10",
+        "10",
+        "35",
+        "4"
+      ],
+      "top_scores": [
+        0.8032,
+        0.779,
+        0.7663,
+        0.7287,
+        0.7197
+      ],
+      "top1": 0.8032,
+      "refuse_score": 0.8032,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q045",
+      "question": "Which deer hunt areas let you buy unlimited doe/fawn licenses?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "10",
+        "34",
+        "10",
+        "31",
+        "31"
+      ],
+      "top_scores": [
+        0.7641,
+        0.763,
+        0.7555,
+        0.7571,
+        0.7611
+      ],
+      "top1": 0.7641,
+      "refuse_score": 0.7641,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q046",
+      "question": "What's the difference between a duplicate and a replacement license?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "5",
+        "6",
+        "54",
+        "35"
+      ],
+      "top_scores": [
+        0.8118,
+        0.507,
+        0.5738,
+        0.5039,
+        0.4962
+      ],
+      "top1": 0.8118,
+      "refuse_score": 0.8118,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q047",
+      "question": "What do I do with the landowner coupon when I shoot an antelope on a ranch?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "10",
+        "13",
+        "11",
+        "22",
+        "27"
+      ],
+      "top_scores": [
+        0.8029,
+        0.7168,
+        0.691,
+        0.6923,
+        0.6897
+      ],
+      "top1": 0.8029,
+      "refuse_score": 0.8029,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q048",
+      "question": "Are Purple Heart recipients exempt from buying a conservation stamp?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "6"
+      ],
+      "top_pages": [
+        "6",
+        "6",
+        "6",
+        "6",
+        "10"
+      ],
+      "top_scores": [
+        0.8106,
+        0.6863,
+        0.6686,
+        0.6169,
+        0.5805
+      ],
+      "top1": 0.8106,
+      "refuse_score": 0.8106,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q049",
+      "question": "Do I need a separate archery license with a Type 9 antelope tag?",
+      "category": "licensing",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "20"
+      ],
+      "top_pages": [
+        "20",
+        "18",
+        "54",
+        "19",
+        "19"
+      ],
+      "top_scores": [
+        0.7697,
+        0.6986,
+        0.6963,
+        0.6901,
+        0.6971
+      ],
+      "top1": 0.7697,
+      "refuse_score": 0.7697,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q050",
+      "question": "Can I bowhunt the archery season with my Type 0 antelope license?",
+      "category": "licensing",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "20"
+      ],
+      "top_pages": [
+        "20",
+        "18",
+        "19",
+        "35",
+        "7"
+      ],
+      "top_scores": [
+        0.8427,
+        0.7866,
+        0.7788,
+        0.8085,
+        0.7728
+      ],
+      "top1": 0.8427,
+      "refuse_score": 0.8427,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q051",
+      "question": "is a 243 enuf gun for elk",
+      "category": "noisy_typo",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "55",
+        "55",
+        "48",
+        "54",
+        "55"
+      ],
+      "top_scores": [
+        0.6355,
+        0.6299,
+        0.603,
+        0.6073,
+        0.5908
+      ],
+      "top1": 0.6355,
+      "refuse_score": 0.6355,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q052",
+      "question": "Can I hunt antelope with a .223?",
+      "category": "firearms",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "20",
+        "18",
+        "20",
+        "19",
+        "18"
+      ],
+      "top_scores": [
+        0.7357,
+        0.7073,
+        0.7065,
+        0.71,
+        0.7008
+      ],
+      "top1": 0.7357,
+      "refuse_score": 0.7357,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q053",
+      "question": "Is the .22 Hornet legal for deer?",
+      "category": "firearms",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "7",
+        "7",
+        "55",
+        "29"
+      ],
+      "top_scores": [
+        0.7085,
+        0.6844,
+        0.6886,
+        0.6829,
+        0.6563
+      ],
+      "top1": 0.7085,
+      "refuse_score": 0.7085,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q054",
+      "question": "Can I carry a rifle during archery season if I have an archery license?",
+      "category": "firearms",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "35",
+        "35",
+        "20",
+        "54"
+      ],
+      "top_scores": [
+        0.8177,
+        0.786,
+        0.7877,
+        0.7805,
+        0.7838
+      ],
+      "top1": 0.8177,
+      "refuse_score": 0.8177,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q055",
+      "question": "What's the minimum age to hunt big game?",
+      "category": "eligibility",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "7",
+        "11",
+        "7",
+        "7"
+      ],
+      "top_scores": [
+        0.8842,
+        0.7299,
+        0.7202,
+        0.6976,
+        0.7223
+      ],
+      "top1": 0.8842,
+      "refuse_score": 0.8842,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q056",
+      "question": "Does my 13 year old need an adult with them?",
+      "category": "eligibility",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "7"
+      ],
+      "top_pages": [
+        "7",
+        "4",
+        "9",
+        "11",
+        "9"
+      ],
+      "top_scores": [
+        0.6031,
+        0.6025,
+        0.5059,
+        0.5226,
+        0.5384
+      ],
+      "top1": 0.6031,
+      "refuse_score": 0.6031,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q057",
+      "question": "I was born in 1985. Do I need hunter ed?",
+      "category": "eligibility",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "10",
+        "7",
+        "35",
+        "9"
+      ],
+      "top_scores": [
+        0.6938,
+        0.679,
+        0.6404,
+        0.6285,
+        0.5837
+      ],
+      "top1": 0.6938,
+      "refuse_score": 0.6938,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q058",
+      "question": "Can veterans skip hunter safety?",
+      "category": "eligibility",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "10"
+      ],
+      "top_pages": [
+        "10",
+        "9",
+        "7",
+        "9",
+        "7"
+      ],
+      "top_scores": [
+        0.7309,
+        0.6889,
+        0.6215,
+        0.5817,
+        0.5915
+      ],
+      "top1": 0.7309,
+      "refuse_score": 0.7309,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q059",
+      "question": "What are the requirements to be a hunting mentor?",
+      "category": "eligibility",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "4"
+      ],
+      "top_pages": [
+        "9",
+        "10",
+        "4",
+        "4",
+        "55"
+      ],
+      "top_scores": [
+        0.761,
+        0.7668,
+        0.7334,
+        0.7059,
+        0.6864
+      ],
+      "top1": 0.761,
+      "refuse_score": 0.7668,
+      "page_rank": 3,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 4,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q060",
+      "question": "Can a youth with a buck deer tag shoot a forky in an area with a 4-point restriction?",
+      "category": "eligibility",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "35"
+      ],
+      "top_pages": [
+        "35",
+        "35",
+        "55",
+        "35",
+        "31"
+      ],
+      "top_scores": [
+        0.7443,
+        0.737,
+        0.703,
+        0.6752,
+        0.6722
+      ],
+      "top1": 0.7443,
+      "refuse_score": 0.7443,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q061",
+      "question": "Can a kid with a bull elk tag take a cow instead?",
+      "category": "eligibility",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "11",
+        "55",
+        "10",
+        "10",
+        "4"
+      ],
+      "top_scores": [
+        0.6399,
+        0.681,
+        0.6415,
+        0.6452,
+        0.6061
+      ],
+      "top1": 0.6399,
+      "refuse_score": 0.681,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q062",
+      "question": "Can I drive a whole elk carcass home to Colorado?",
+      "category": "transport",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "8"
+      ],
+      "top_pages": [
+        "7",
+        "13",
+        "62",
+        "56",
+        "56"
+      ],
+      "top_scores": [
+        0.74,
+        0.6645,
+        0.6789,
+        0.6718,
+        0.6746
+      ],
+      "top1": 0.74,
+      "refuse_score": 0.74,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q063",
+      "question": "Which deer parts can I take out of state?",
+      "category": "transport",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "8"
+      ],
+      "top_pages": [
+        "7",
+        "12",
+        "7",
+        "12",
+        "35"
+      ],
+      "top_scores": [
+        0.7639,
+        0.7014,
+        0.7436,
+        0.6935,
+        0.7061
+      ],
+      "top1": 0.7639,
+      "refuse_score": 0.7639,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q064",
+      "question": "I shot a deer in Montana. Can I bring it into Wyoming whole?",
+      "category": "transport",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "8"
+      ],
+      "top_pages": [
+        "8",
+        "7",
+        "38",
+        "38",
+        "38"
+      ],
+      "top_scores": [
+        0.7704,
+        0.7627,
+        0.7534,
+        0.7518,
+        0.7396
+      ],
+      "top1": 0.7704,
+      "refuse_score": 0.7704,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q065",
+      "question": "Is it a violation to skip turning in a CWD sample?",
+      "category": "transport",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "8",
+        "8",
+        "7",
+        "35"
+      ],
+      "top_scores": [
+        0.6624,
+        0.6661,
+        0.6602,
+        0.612,
+        0.6481
+      ],
+      "top1": 0.6624,
+      "refuse_score": 0.6661,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q066",
+      "question": "Which deer areas have mandatory CWD sampling in 2026?",
+      "category": "transport",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "35"
+      ],
+      "top_pages": [
+        "35",
+        "9",
+        "8",
+        "35",
+        "35"
+      ],
+      "top_scores": [
+        0.8808,
+        0.7888,
+        0.8106,
+        0.766,
+        0.7644
+      ],
+      "top1": 0.8808,
+      "refuse_score": 0.8808,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q067",
+      "question": "Is deer Area 34 a CWD sampling area this year?",
+      "category": "transport",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "35"
+      ],
+      "top_pages": [
+        "35",
+        "9",
+        "8",
+        "35",
+        "35"
+      ],
+      "top_scores": [
+        0.8163,
+        0.7502,
+        0.7679,
+        0.7174,
+        0.7163
+      ],
+      "top1": 0.8163,
+      "refuse_score": 0.8163,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q068",
+      "question": "How do I fill out the carcass coupon?",
+      "category": "transport",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "13"
+      ],
+      "top_pages": [
+        "13",
+        "13",
+        "10",
+        "9",
+        "12"
+      ],
+      "top_scores": [
+        0.821,
+        0.7991,
+        0.7062,
+        0.6452,
+        0.6206
+      ],
+      "top1": 0.821,
+      "refuse_score": 0.821,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q069",
+      "question": "What paperwork do I need to ship a black bear hide out of the country?",
+      "category": "transport",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "12"
+      ],
+      "top_pages": [
+        "12",
+        "13",
+        "13",
+        "12",
+        "11"
+      ],
+      "top_scores": [
+        0.7752,
+        0.6694,
+        0.6628,
+        0.6794,
+        0.6116
+      ],
+      "top1": 0.7752,
+      "refuse_score": 0.7752,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q070",
+      "question": "Can I hunt coyotes at night with a thermal on BLM land in October?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "7",
+        "5"
+      ],
+      "top_pages": [
+        "7",
+        "7",
+        "14",
+        "53",
+        "18"
+      ],
+      "top_scores": [
+        0.6771,
+        0.6086,
+        0.6335,
+        0.584,
+        0.5756
+      ],
+      "top1": 0.6771,
+      "refuse_score": 0.6771,
+      "page_rank": 1,
+      "all_pages": false,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": false,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q071",
+      "question": "As a nonresident, can I hunt elk in a wilderness area by myself?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "14",
+        "9",
+        "55",
+        "50",
+        "55"
+      ],
+      "top_scores": [
+        0.7539,
+        0.7246,
+        0.7473,
+        0.7056,
+        0.6961
+      ],
+      "top1": 0.7539,
+      "refuse_score": 0.7539,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q072",
+      "question": "How many hunters can a resident guide take into wilderness per year?",
+      "category": "numeric",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "9"
+      ],
+      "top_pages": [
+        "9",
+        "14",
+        "35",
+        "35",
+        "9"
+      ],
+      "top_scores": [
+        0.7904,
+        0.7722,
+        0.7025,
+        0.7106,
+        0.6973
+      ],
+      "top1": 0.7904,
+      "refuse_score": 0.7904,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q073",
+      "question": "Do I need bear spray?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "7",
+        "11"
+      ],
+      "top_pages": [
+        "7",
+        "11",
+        "11",
+        "9",
+        "14"
+      ],
+      "top_scores": [
+        0.7081,
+        0.6964,
+        0.6409,
+        0.5766,
+        0.5961
+      ],
+      "top1": 0.7081,
+      "refuse_score": 0.7081,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q074",
+      "question": "How do I tell a grizzly from a black bear by its claws?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "11",
+        "11",
+        "9",
+        "14",
+        "5"
+      ],
+      "top_scores": [
+        0.7499,
+        0.664,
+        0.5947,
+        0.6177,
+        0.5846
+      ],
+      "top1": 0.7499,
+      "refuse_score": 0.7499,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q075",
+      "question": "Who do I call if I have to shoot a grizzly in self-defense?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "11"
+      ],
+      "top_pages": [
+        "11",
+        "11",
+        "12",
+        "11",
+        "11"
+      ],
+      "top_scores": [
+        0.7368,
+        0.6702,
+        0.6493,
+        0.6417,
+        0.6122
+      ],
+      "top1": 0.7368,
+      "refuse_score": 0.7368,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q076",
+      "question": "How do I tell a buck antelope from a doe?",
+      "category": "paraphrase",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "4",
+        "20"
+      ],
+      "top_pages": [
+        "20",
+        "4",
+        "20",
+        "18",
+        "18"
+      ],
+      "top_scores": [
+        0.7601,
+        0.7412,
+        0.691,
+        0.668,
+        0.6642
+      ],
+      "top1": 0.7601,
+      "refuse_score": 0.7601,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q077",
+      "question": "Which elk hunt areas require an Elk Special Management Permit?",
+      "category": "elk_chapter",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "55",
+        "53",
+        "51",
+        "51",
+        "54"
+      ],
+      "top_scores": [
+        0.8775,
+        0.7983,
+        0.8006,
+        0.7977,
+        0.79
+      ],
+      "top1": 0.8775,
+      "refuse_score": 0.8775,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q078",
+      "question": "What are the rules for hunting elk in Grand Teton National Park?",
+      "category": "elk_chapter",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "55",
+        "7",
+        "55",
+        "55",
+        "59"
+      ],
+      "top_scores": [
+        0.8933,
+        0.8437,
+        0.8856,
+        0.8736,
+        0.8085
+      ],
+      "top1": 0.8933,
+      "refuse_score": 0.8933,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q079",
+      "question": "Can I bowhunt elk in Grand Teton National Park?",
+      "category": "elk_chapter",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "55",
+        "7",
+        "55",
+        "55",
+        "59"
+      ],
+      "top_scores": [
+        0.8507,
+        0.8126,
+        0.8277,
+        0.8259,
+        0.7919
+      ],
+      "top1": 0.8507,
+      "refuse_score": 0.8507,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 3,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q080",
+      "question": "How close to Highway 191 can I hunt elk in the park?",
+      "category": "elk_chapter",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "59",
+        "55",
+        "59",
+        "61",
+        "45"
+      ],
+      "top_scores": [
+        0.7762,
+        0.7585,
+        0.7579,
+        0.7665,
+        0.7782
+      ],
+      "top1": 0.7762,
+      "refuse_score": 0.7782,
+      "page_rank": 2,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q081",
+      "question": "What is the nonresident general elk license quota for the Western region?",
+      "category": "elk_chapter",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "55"
+      ],
+      "top_pages": [
+        "55",
+        "55",
+        "36",
+        "5",
+        "4"
+      ],
+      "top_scores": [
+        0.8517,
+        0.8185,
+        0.8101,
+        0.7747,
+        0.7404
+      ],
+      "top1": 0.8517,
+      "refuse_score": 0.8517,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 2,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q082",
+      "question": "Antelope Area 1 Type 1 season dates and quota?",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "17"
+      ],
+      "top_pages": [
+        "20",
+        "53",
+        "51",
+        "48",
+        "51"
+      ],
+      "top_scores": [
+        0.7393,
+        0.7149,
+        0.7197,
+        0.7169,
+        0.7128
+      ],
+      "top1": 0.7393,
+      "refuse_score": 0.7393,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q083",
+      "question": "When does rifle season open for antelope Area 26 Type 1?",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "17"
+      ],
+      "top_pages": [
+        "17",
+        "19",
+        "19",
+        "17",
+        "18"
+      ],
+      "top_scores": [
+        0.7835,
+        0.7786,
+        0.784,
+        0.7847,
+        0.7817
+      ],
+      "top1": 0.7835,
+      "refuse_score": 0.7847,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q084",
+      "question": "Is there a muzzleloader-only antelope hunt in Area 50?",
+      "category": "table_lookup",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "18"
+      ],
+      "top_pages": [
+        "18",
+        "20",
+        "18",
+        "18",
+        "18"
+      ],
+      "top_scores": [
+        0.749,
+        0.7378,
+        0.7345,
+        0.7378,
+        0.739
+      ],
+      "top1": 0.749,
+      "refuse_score": 0.749,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q085",
+      "question": "What's the quota for elk Area 7 Type 1?",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "47"
+      ],
+      "top_pages": [
+        "51",
+        "54",
+        "50",
+        "50",
+        "48"
+      ],
+      "top_scores": [
+        0.7471,
+        0.7438,
+        0.7395,
+        0.7441,
+        0.7458
+      ],
+      "top1": 0.7471,
+      "refuse_score": 0.7471,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q086",
+      "question": "When is the youth-only elk hunt on the National Elk Refuge?",
+      "category": "table_lookup",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "51"
+      ],
+      "top_pages": [
+        "51",
+        "55",
+        "59",
+        "55",
+        "47"
+      ],
+      "top_scores": [
+        0.7421,
+        0.7729,
+        0.7175,
+        0.7187,
+        0.7174
+      ],
+      "top1": 0.7421,
+      "refuse_score": 0.7729,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q087",
+      "question": "Is antelope hunt area 85 open?",
+      "category": "table_lookup",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "19"
+      ],
+      "top_pages": [
+        "19",
+        "26",
+        "18",
+        "19",
+        "18"
+      ],
+      "top_scores": [
+        0.7483,
+        0.7201,
+        0.7382,
+        0.745,
+        0.7299
+      ],
+      "top1": 0.7483,
+      "refuse_score": 0.7483,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q088",
+      "question": "Can I hunt deer in Area 67?",
+      "category": "table_lookup",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "31"
+      ],
+      "top_pages": [
+        "31",
+        "31",
+        "30",
+        "33",
+        "30"
+      ],
+      "top_scores": [
+        0.756,
+        0.7675,
+        0.7542,
+        0.7508,
+        0.7533
+      ],
+      "top1": 0.756,
+      "refuse_score": 0.7675,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q089",
+      "question": "What is hunt area 100?",
+      "category": "disambiguation",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "27",
+        "61"
+      ],
+      "top_pages": [
+        "19",
+        "32",
+        "33",
+        "41",
+        "33"
+      ],
+      "top_scores": [
+        0.6661,
+        0.6639,
+        0.6639,
+        0.6781,
+        0.6624
+      ],
+      "top1": 0.6661,
+      "refuse_score": 0.6781,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": true,
+      "hit": false
+    },
+    {
+      "id": "Q090",
+      "question": "Can I hunt elk in hunt area 79?",
+      "category": "disambiguation",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "51"
+      ],
+      "top_pages": [
+        "55",
+        "55",
+        "51",
+        "59",
+        "59"
+      ],
+      "top_scores": [
+        0.7757,
+        0.7918,
+        0.7649,
+        0.7643,
+        0.7712
+      ],
+      "top1": 0.7757,
+      "refuse_score": 0.7918,
+      "page_rank": 3,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 3,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q091",
+      "question": "Nonresident general deer license quota for Region A?",
+      "category": "disambiguation",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "36"
+      ],
+      "top_pages": [
+        "36",
+        "55",
+        "5",
+        "36",
+        "55"
+      ],
+      "top_scores": [
+        0.8839,
+        0.8437,
+        0.7731,
+        0.8269,
+        0.787
+      ],
+      "top1": 0.8839,
+      "refuse_score": 0.8839,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 4,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q092",
+      "question": "Which regional office handles elk Area 75 and what's its phone number?",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_pages": [
+        "3",
+        "64"
+      ],
+      "top_pages": [
+        "64",
+        "64",
+        "55",
+        "51",
+        "48"
+      ],
+      "top_scores": [
+        0.73,
+        0.7063,
+        0.6715,
+        0.6496,
+        0.6599
+      ],
+      "top1": 0.73,
+      "refuse_score": 0.73,
+      "page_rank": 1,
+      "all_pages": false,
+      "multi_page": true,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": false,
+      "multi_quote": true,
+      "hit": true
+    },
+    {
+      "id": "Q093",
+      "question": "How do I report a poacher?",
+      "category": "contact",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_pages": [
+        "64"
+      ],
+      "top_pages": [
+        "7",
+        "11",
+        "13",
+        "9",
+        "11"
+      ],
+      "top_scores": [
+        0.6552,
+        0.6053,
+        0.6458,
+        0.6379,
+        0.635
+      ],
+      "top1": 0.6552,
+      "refuse_score": 0.6552,
+      "page_rank": null,
+      "all_pages": false,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": null,
+      "all_quotes": false,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q094",
+      "question": "Can I hunt on the Wind River Reservation with my Wyoming license?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "14",
+        "24",
+        "42",
+        "25",
+        "62"
+      ],
+      "top_scores": [
+        0.8499,
+        0.7601,
+        0.7517,
+        0.7695,
+        0.7604
+      ],
+      "top1": 0.8499,
+      "refuse_score": 0.8499,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q095",
+      "question": "If my hunting privileges are suspended in Idaho, does that affect Wyoming?",
+      "category": "rule",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_pages": [
+        "14"
+      ],
+      "top_pages": [
+        "14",
+        "6",
+        "14",
+        "15",
+        "60"
+      ],
+      "top_scores": [
+        0.751,
+        0.7485,
+        0.7374,
+        0.7197,
+        0.7077
+      ],
+      "top1": 0.751,
+      "refuse_score": 0.751,
+      "page_rank": 1,
+      "all_pages": true,
+      "multi_page": false,
+      "quote_checkable": true,
+      "quote_rank": 1,
+      "all_quotes": true,
+      "multi_quote": false,
+      "hit": true
+    },
+    {
+      "id": "Q096",
+      "question": "When does moose season open in Area 1?",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_pages": [],
+      "top_pages": [
+        "52",
+        "54",
+        "52",
+        "52",
+        "48"
+      ],
+      "top_scores": [
+        0.6979,
+        0.6905,
+        0.7042,
+        0.694,
+        0.6899
+      ],
+      "top1": 0.6979,
+      "refuse_score": 0.7042,
+      "page_rank": null,
+      "all_pages": null,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q097",
+      "question": "What's the daily bag limit for trout?",
+      "category": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "expected_pages": [],
+      "top_pages": [
+        "7",
+        "14",
+        "12",
+        "6",
+        "4"
+      ],
+      "top_scores": [
+        0.6925,
+        0.5507,
+        0.5916,
+        0.5909,
+        0.5197
+      ],
+      "top1": 0.6925,
+      "refuse_score": 0.6925,
+      "page_rank": null,
+      "all_pages": null,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q098",
+      "question": "How much does a nonresident elk license cost?",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_pages": [],
+      "top_pages": [
+        "55",
+        "55",
+        "36",
+        "5",
+        "9"
+      ],
+      "top_scores": [
+        0.7426,
+        0.6837,
+        0.6741,
+        0.6679,
+        0.6546
+      ],
+      "top1": 0.7426,
+      "refuse_score": 0.7426,
+      "page_rank": null,
+      "all_pages": null,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q099",
+      "question": "When is spring turkey season?",
+      "category": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "expected_pages": [],
+      "top_pages": [
+        "13",
+        "55",
+        "20",
+        "53",
+        "35"
+      ],
+      "top_scores": [
+        0.6046,
+        0.5979,
+        0.5886,
+        0.5992,
+        0.579
+      ],
+      "top1": 0.6046,
+      "refuse_score": 0.6046,
+      "page_rank": null,
+      "all_pages": null,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": false
+    },
+    {
+      "id": "Q100",
+      "question": "What's the wolf season quota in the trophy game area?",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_pages": [],
+      "top_pages": [
+        "5",
+        "51",
+        "49",
+        "7",
+        "51"
+      ],
+      "top_scores": [
+        0.7267,
+        0.7145,
+        0.7039,
+        0.6898,
+        0.7045
+      ],
+      "top1": 0.7267,
+      "refuse_score": 0.7267,
+      "page_rank": null,
+      "all_pages": null,
+      "multi_page": false,
+      "quote_checkable": false,
+      "quote_rank": null,
+      "all_quotes": null,
+      "multi_quote": false,
+      "hit": false
+    }
+  ]
+}
